@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-dark-bg: #090e1a;
+  --color-dark-card: #111a2e;
+  --color-accent-teal: #00f2fe;
+  --color-accent-blue: #0072ff;
+  --color-dark-border: #1e2d4a;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+}
+
+/* Custom UI enhancements */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-dark-bg);
+  color: #f3f4f6;
+}
+
+/* Glassmorphism styling */
+.glass {
+  background: rgba(17, 26, 46, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 45, 74, 0.4);
+}
+
+.glass-accent {
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.05) 0%, rgba(0, 114, 255, 0.05) 100%);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+}
+
+.glow-card:hover {
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
+  border-color: rgba(0, 242, 254, 0.4);
+}
+
+/* Grid overlay background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(30, 45, 74, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 45, 74, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2d4a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0072ff;
+}
+
+/* Active Nav Glow */
+.nav-link-active {
+  color: #00f2fe;
+}
+.nav-link-active::after {
+  content: '';
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #00f2fe, #0072ff);
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+}
